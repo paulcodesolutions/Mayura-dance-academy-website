@@ -1,0 +1,40 @@
+{
+  "hosting": {
+    "public": "client/out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": false,
+    "trailingSlash": false,
+    "rewrites": [
+      { "source": "/classes/kuchipudi", "destination": "/classes/kuchipudi.html" },
+      { "source": "/branches/chintalapudi", "destination": "/branches/chintalapudi.html" },
+      { "source": "/branches/jangareddygudem", "destination": "/branches/jangareddygudem.html" },
+      { "source": "/branches/koyyalagudem", "destination": "/branches/koyyalagudem.html" },
+      { "source": "/admin", "destination": "/admin.html" },
+      { "source": "/admin/login", "destination": "/admin/login.html" }
+    ],
+    "headers": [
+      {
+        "source": "/_next/static/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
+        "source": "/images/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=86400" }
+        ]
+      },
+      {
+        "source": "/videos/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=86400" }
+        ]
+      }
+    ]
+  }
+}

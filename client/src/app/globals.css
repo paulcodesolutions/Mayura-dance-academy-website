@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --stage-bg: #1a0509;
+  --stage-surface: #28080e;
+  --stage-gold: #d4af37;
+  --stage-saffron: #e88d14;
+  --stage-ivory: #fdf6ec;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--stage-bg);
+  color: var(--stage-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--stage-bg);
+  color: var(--stage-ivory);
+  overflow-x: hidden;
+}
+
+.stage-spotlight-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.45) 30%,
+    rgba(232, 141, 20, 0.45) 70%,
+    transparent 100%
+  );
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f3d36b 0%, #d4af37 52%, #fdf6ec 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

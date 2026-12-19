@@ -1,0 +1,28 @@
+[build]
+  command = "npm run build --workspace=shared && npm run build --workspace=client"
+  publish = "client/out"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Cache immutable Next.js static chunks & public media assets
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Custom 404 page
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
